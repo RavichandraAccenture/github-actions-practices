@@ -1,0 +1,23 @@
+name: Practice CI pipeline
+# 1.Define what tiggers the workflow
+on: 
+  push: 
+    branches: [main]
+  workflow_dispatch: # Allows manual triggering from the UI
+
+# 2. Define the job to run
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest # Spins up a fresh linux virtual machine
+    # 3. Define sequantial steps inside the job
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+      - name: Print a greeting
+        run: echo "hello! running CI on branch ${{github.ref_name}}"
+      - name: List files in the workspace
+        run: ls -la
+      - name: Simulate a test step
+        run: |
+          echo "Running automation checks..."
+          echo "All checks passed!"
